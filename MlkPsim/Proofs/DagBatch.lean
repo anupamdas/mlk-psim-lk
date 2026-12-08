@@ -12,7 +12,7 @@ structure Added {priorHistory : List Sequent} (initial : Dag priorHistory) {ι :
   result : ∀ i, i ∈ keys → Ref history (target i).left (target i).right
   size_le : dag.symbols ≤ initial.symbols + keys.length * budget
 
-def Dag.addBatch {history : List Sequent} (initial : Dag history) {ι : Type}
+def Dag.addBatch {history : List Sequent} (initial : Dag history) {ι : Type} [DecidableEq ι]
     (target : ι → Sequent) (body : ∀ i, Block history (target i).left (target i).right)
     (budget : Nat) (bound : ∀ i, (body i).symbols ≤ budget) :
     (keys : List ι) → Added initial target keys budget
@@ -22,11 +22,10 @@ def Dag.addBatch {history : List Sequent} (initial : Dag history) {ι : Type}
     let block := (body key).renumber added.prior
     refine ⟨_, .add added.dag block, (fun r => .earlier (added.prior r)), ?_, ?_⟩
     · intro i hi
-      rcases List.mem_cons.mp hi with hi | hi
+      by_cases he : i = key
       · subst i
-        cases target key
         exact .latest
-      · exact .earlier (added.result i hi)
+      · exact .earlier (added.result i ((List.mem_cons.mp hi).resolve_left he))
     · have hp := added.size_le
       have hk := bound key
       simp only [Dag.symbols, block, Block.renumber_symbols, List.length_cons, Nat.add_mul,
