@@ -1,1 +1,1 @@
-import MlkPsim.Proofs.DagMLK
+import MlkPsim.Proofs.DagBatch

@@ -48,10 +48,18 @@ def symbols : {Γ Δ : Ctx} → Block history Γ Δ → Nat
   | _, _, .closed p => p.symbols
   | Γ, Δ, .ax .. | Γ, Δ, .botL .. | Γ, Δ, .topR .. =>
       ctxSize Γ + ctxSize Δ + 1 + 0
-  | Γ, Δ, .weak p .. | Γ, Δ, .andL _ _ p | Γ, Δ, .orR _ _ p =>
+  | Γ, Δ, .weak p .. =>
       ctxSize Γ + ctxSize Δ + 1 + p.symbols
-  | Γ, Δ, .cut _ p q | Γ, Δ, .andR _ _ p q | Γ, Δ, .orL _ _ p q =>
+  | _, _, @Block.andL _ Γ Δ a b p =>
+      ctxSize (.conj a b :: Γ) + ctxSize Δ + 1 + p.symbols
+  | _, _, @Block.orR _ Γ Δ a b p =>
+      ctxSize Γ + ctxSize (.disj a b :: Δ) + 1 + p.symbols
+  | Γ, Δ, .cut _ p q =>
       ctxSize Γ + ctxSize Δ + 1 + (p.symbols + q.symbols)
+  | _, _, @Block.andR _ Γ Δ a b p q =>
+      ctxSize Γ + ctxSize (.conj a b :: Δ) + 1 + (p.symbols + q.symbols)
+  | _, _, @Block.orL _ Γ Δ a b p q =>
+      ctxSize (.disj a b :: Γ) + ctxSize Δ + 1 + (p.symbols + q.symbols)
 
 def nodes : {Γ Δ : Ctx} → Block history Γ Δ → Nat
   | _, _, .reuse _ => 0
