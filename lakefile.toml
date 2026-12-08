@@ -1,0 +1,7 @@
+name = "mlk-psim-lk"
+version = "0.1.0"
+defaultTargets = ["MlkPsim"]
+
+[[lean_lib]]
+name = "MlkPsim"
+moreLeanArgs = ["-s", "65536"]

@@ -1,2 +1,3 @@
 # mlk-psim-lk
-A mechanisation of the polynomial simulation of LK by (Dag-)MLK over ¬-free sequents.
+
+This branch checks the DAG-MLK proof representation with Lean 4.19.0.
