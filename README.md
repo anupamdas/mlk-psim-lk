@@ -1,12 +1,12 @@
-# Polynomial simulation of LK by DAG-MLK
+# Polynomial simulation of LK by Dag-MLK
 
 This Lean 4 development proves that monotone propositional LK with shared
-inferences (DAG-MLK) polynomially simulates ordinary propositional DAG-LK
+inferences (Dag-MLK) polynomially simulates ordinary propositional Dag-LK
 on negation-free end-sequents. The closed theorem is
 [`MlkPsim.DagMLK.polynomialLKSimulation`](MlkPsim/Simulation/Polynomial.lean).
 
-For some fixed natural numbers `C` and `d`, any ordinary DAG-LK proof `p`
-of a positive sequent `Γ ⊢ Δ` has a DAG-MLK proof `q` of the same sequent
+For some fixed natural numbers `C` and `d`, any ordinary Dag-LK proof `p`
+of a positive sequent `Γ ⊢ Δ` has a Dag-MLK proof `q` of the same sequent
 with `q.symbols ≤ C * (p.symbols + 1)^d`.
 
 Positive formulas use atoms, conjunction, disjunction, and the constants
@@ -14,7 +14,7 @@ Positive formulas use atoms, conjunction, disjunction, and the constants
 The calculi represent contexts as lists and implement exchange, contraction,
 and weakening by context inclusion. The size of an inference line is the
 sum of the sizes of the formulas on both sides, plus one. The target size
-sums over the primitive inferences written in the DAG's blocks. A reference
+sums over the primitive inferences written in the Dag's blocks. A reference
 to an earlier line adds no symbols, and each use of a newly written local
 fragment is charged in full. The statement bounds proof size.
 
@@ -40,7 +40,7 @@ import MlkPsim
 
 ## Construction
 
-1. [DAG-LK preprocessing](MlkPsim/Proofs/DAGLK.lean) makes an ordinary LK
+1. [Dag-LK preprocessing](MlkPsim/Proofs/DAGLK.lean) makes an ordinary LK
    tree proof with cubic symbol overhead by accumulating the earlier lines
    as a conjunction. The simulation converts this proof to negation
    normal form and compresses its atom names.
@@ -90,7 +90,7 @@ expansion and counting steps and for the order of the unfolded outputs.
 
 The Lean proof derives the threshold-slice rank shifts
 $T_k[x_i:=0] \vdash T_{k+1}[x_i:=1]$ by pulling the pinned output comparisons
-back through the comparators. The DAG stores these certificates so that
+back through the comparators. The Dag stores these certificates so that
 subsequent slices can cite them.
 [Rank-shift proofs](MlkPsim/Sorting/CertificateBlocks.lean) · [Shared library](MlkPsim/Sorting/SliceLibrary.lean).
 
