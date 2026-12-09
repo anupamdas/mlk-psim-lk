@@ -5,6 +5,8 @@ inferences (Dag-MLK) polynomially simulates ordinary propositional Dag-LK
 on negation-free end-sequents. The closed theorem is
 [`MlkPsim.DagMLK.polynomialLKSimulation`](MlkPsim/Simulation/Polynomial.lean).
 
+ChatGPT carried out this Lean mechanisation under the guidance of Anupam Das.
+
 For some fixed natural numbers `C` and `d`, any ordinary Dag-LK proof `p`
 of a positive sequent `Γ ⊢ Δ` has a Dag-MLK proof `q` of the same sequent
 with `q.symbols ≤ C * (p.symbols + 1)^d`.
