@@ -62,11 +62,36 @@ import MlkPsim
    Consecutive slices are combined by cuts. Removing the constant guards
    and restoring the original atom names gives the exact end-sequent.
 
-The threshold-slice reduction builds on Atserias, Galesi, and Pudlák
-([2002](https://doi.org/10.1016/S0022-0000(02)00020-X)). Buss, Kabanets,
-Kolokolova, and Koucký ([2020](https://doi.org/10.1016/j.apal.2020.102796))
-proved the polynomial simulation using bounded arithmetic to certify the
-sorting construction. Here the sorter certificates and simulation are
-constructed within the formalised propositional calculi.
+## Relation to the literature
+
+This development gives a direct propositional adaptation of the constructions
+behind the known polynomial simulation.
+
+- **Atserias, Galesi, and Pudlák (2002)** give the threshold-slice reduction
+  (Lemma 6) and obtain a quasipolynomial simulation. [Monotone simulations of non-monotone proofs](https://doi.org/10.1016/S0022-0000(02)00020-X).
+- **Jeřábek (2011)** proves the conditional simulation in Theorem 5.5.
+  Assumption 3.2 asks for a uniformly defined family of bounded-degree
+  bipartite expanders, with expansion at every width provable in
+  $\mathsf{VNC}^{1}_{*}$. Jeřábek uses the expanders to construct halvers
+  (Lemma 3.4), formalises Paterson's variant of the AKS sorting network
+  (Theorem 4.12), and translates bounded-arithmetic proofs of the relevant
+  threshold properties into short Frege proofs. [A sorting network in bounded arithmetic](https://users.math.cas.cz/~jerabek/papers/aks.pdf#page=23).
+- **Buss, Kabanets, Kolokolova, and Koucký (2020)** discharge Assumption 3.2
+  in the weaker theory $\mathsf{VNC}^{1}$ (Theorem 33). Combining their
+  expander theorem with Jeřábek's conditional result gives the unconditional
+  simulation (Theorem 36 in Section 7). The January 2017 version numbers
+  these Theorems 6.10 and 7.3. [Expander construction in VNC¹](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/Expanders/Expanders.pdf#page=33) · [2017 version](https://www.cs.sfu.ca/~kabanets/papers/expanders.pdf).
+
+The Lean sorter uses the graph operations of Buss, Kabanets, Kolokolova, and
+Koucký and Jeřábek's expander-to-halver argument for the Paterson network.
+Lean constructs polynomial-size ordinary LK derivations directly for the
+expansion and counting steps and for the order of the unfolded outputs.
+[Expansion proofs](MlkPsim/RecursiveExpansionPolynomial.lean) · [Output-order proofs](MlkPsim/PatersonGlobalOrder.lean).
+
+The Lean proof derives the threshold-slice rank shifts
+$T_k[x_i:=0] \vdash T_{k+1}[x_i:=1]$ by pulling the pinned output comparisons
+back through the comparators. The DAG stores these certificates so that
+subsequent slices can cite them.
+[Rank-shift proofs](MlkPsim/Sorting/CertificateBlocks.lean) · [Shared library](MlkPsim/Sorting/SliceLibrary.lean).
 
 [MIT licence](LICENSE).
