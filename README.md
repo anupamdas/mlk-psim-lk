@@ -1,4 +1,4 @@
-# Polynomial simulation of LK by Dag-MLK
+# MLK polynomially simulates LK
 
 This Lean 4 development proves that monotone propositional LK with shared
 inferences (Dag-MLK) polynomially simulates ordinary propositional Dag-LK
